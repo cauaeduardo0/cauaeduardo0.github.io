@@ -1,280 +1,517 @@
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  🌐 O MEU SITE — modelo da aula do AMS
-  =====================================================================
-
-  Este arquivo é o seu site inteiro. Ele tem três partes:
-
-    1. O CSS (dentro de <style>): é a ROUPA do site.
-       Cores, letras, tamanhos, cantos arredondados.
-
-    2. O HTML (dentro de <body>): é o ESQUELETO do site.
-       Os títulos, os textos e as listas.
-
-    3. O ROBÔ (dentro de <script>, lá no fim): faz o site se
-       atualizar sozinho quando você muda alguma coisa, sem F5.
-       Não precisa mexer nele.
-
-  Este texto aqui é um COMENTÁRIO: um bilhete para você, que o
-  navegador não mostra na página. No HTML, o comentário começa com
-  os sinais "menor, exclamação, traço, traço" e termina com
-  "traço, traço, maior". No CSS, começa com /* e termina com */.
-
-  🔒 REGRA DE PRIVACIDADE (vale para todo mundo):
-     Este site é PÚBLICO: qualquer pessoa na internet pode ver.
-     Por isso, fale de um INTERESSE seu (hobby, jogo, time, banda...).
-     ✅ Pode: só o seu primeiro nome ou um apelido (e é opcional).
-     ❌ Não pode: foto do seu rosto (nem de colegas), nome da escola,
-        cidade, telefone, e-mail, endereço ou rede social.
-  =====================================================================
--->
 <html lang="pt-BR">
 <head>
-  <!-- "charset" faz os acentos e os emojis aparecerem certinho. -->
-  <meta charset="utf-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Jogos Favoritos</title>
 
-  <!-- Esta linha deixa o site bonito no celular (não precisa mexer). -->
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- ✏️ TROQUE: o texto que aparece na aba do navegador. -->
-  <title>Eu curto tecnologia</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-  <style>
-    /*
-      ===============================================================
-      🎨 CSS = a ROUPA do site
-      ===============================================================
-      Cada bloco funciona assim:
+html {
+    scroll-behavior: smooth;
+}
 
-        quem { propriedade: valor; }
+body {
+    background: #10131a;
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+}
 
-      "quem" diz QUAL parte da página vai mudar (ex.: h1 = o título).
-      Dentro das chaves { } vão as mudanças, uma por linha,
-      sempre terminando com ponto e vírgula ;
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,12,18,.97);
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #343a46;
+}
 
-      Cores podem ser escritas em inglês (red, gold, white...)
-      ou com um código que começa com # (ex.: #ff7a59).
-      Procure "color picker" no Google para achar o código de qualquer cor.
-    */
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    transition: .3s;
+}
 
+nav a:hover {
+    color: #ff5722;
+}
 
-    /* ----- A PÁGINA INTEIRA (o fundo atrás de tudo) ----- */
-    body {
-      /* ✏️ TROQUE: a cor de fundo da página.
-         Aqui é um degradê (uma cor virando outra) de cima para baixo.
-         Quer uma cor só? Apague a linha de baixo e escrSeva, por exemplo:
-         background: #1b1b3a;                                          */
-      background: linear-gradient(#1b1b3a, #4b2a6b);
+.game {
+    padding: 80px 10%;
+    min-height: 100vh;
+    border-bottom: 5px solid var(--cor);
+    scroll-margin-top: 70px;
+}
 
-      /* ✏️ TROQUE: o tipo de letra do site todo.
-         Experimente: Verdana, Georgia, "Courier New", "Comic Sans MS",
-         "Trebuchet MS" ou Impact. Se o computador não tiver a primeira,
-         ele usa a próxima da lista.                                    */
-      font-family: "Trebuchet MS", Verdana, sans-serif;
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
 
-      /* Espaço entre a borda da tela e o cartão. */
-      padding: 24px 16px;
+.game h1 {
+    font-size: clamp(42px,7vw,75px);
+    font-family: var(--fonte);
+    color: var(--cor);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px var(--brilho);
+    margin-bottom: 15px;
+}
 
-      /* Tira a margem que o navegador põe sozinho. */
-      margin: 0;
+.game h2 {
+    font-size: 27px;
+    color: var(--cor);
+    border-left: 4px solid var(--cor);
+    padding-left: 12px;
+    margin-bottom: 15px;
+}
 
-      /* Faz o fundo cobrir a tela toda, mesmo com pouco texto. */
-      min-height: 100vh;
-      box-sizing: border-box;
+.game p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--fundo-card);
+    color: var(--cor);
+    border: 1px solid var(--cor);
+    padding: 7px 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.content-card {
+    background: var(--fundo-card);
+    border: 1px solid var(--cor);
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.content-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 25px var(--brilho);
+}
+
+strong {
+    color: var(--cor);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #08090d;
+    color: #888;
+    font-size: 16px;
+}
+
+@media(max-width:600px) {
+    .game {
+        padding: 55px 7%;
     }
 
-
-    /* ----- O CARTÃO (a caixa clara no meio, com o conteúdo) ----- */
-    main {
-      /* ✏️ TROQUE: a cor do cartão. */
-      background: white;
-
-      /* ✏️ TROQUE: a cor do texto. */
-      color: #2b2250;
-
-      /* Espaço entre a borda do cartão e o texto de dentro. */
-      padding: 32px 24px;
-
-      /* ✏️ TROQUE: o quanto os cantos são arredondados.
-         0px = cantos retos · 40px = bem redondinho.                    */
-      border-radius: 24px;
-
-      /* Largura máxima do cartão. No celular ele encolhe sozinho. */
-      max-width: 640px;
-
-      /* "auto" nas laterais centraliza o cartão na tela. */
-      margin: 24px auto;
-
-      /* Espaço entre as linhas de texto (deixa mais fácil de ler). */
-      line-height: 1.5;
+    nav {
+        gap: 12px;
     }
 
-
-    /* ----- O EMOJI GRANDE lá em cima ----- */
-    .emoji {
-      /* ✏️ TROQUE: o tamanho do emoji. */
-      font-size: 80px;
-      text-align: center;
-      margin: 0;
+    nav a {
+        font-size: 13px;
     }
 
-
-    /* ----- O TÍTULO PRINCIPAL (h1) ----- */
-    h1 {
-      /* ✏️ TROQUE: a cor do título. */
-      color: #ff7a59;
-
-      /* ✏️ TROQUE: o tamanho do título. */
-      font-size: 40px;
-
-      /* center = no meio · left = à esquerda · right = à direita */
-      text-align: center;
-      margin: 8px 0 16px;
-
-      /* Linhas mais juntinhas quando o título quebra (no celular). */
-      line-height: 1.2;
+    .game h2 {
+        font-size: 23px;
     }
 
-
-    /* ----- OS PARÁGRAFOS (p) ----- */
-    p {
-      /* ✏️ TROQUE: o tamanho das letras do texto. */
-      font-size: 20px;
+    .game p {
+        font-size: 17px;
     }
 
-
-    /* ----- OS SUBTÍTULOS ("3 coisas que eu curto", "Quero aprender") ----- */
-    .subtitulo {
-      /* ✏️ TROQUE: a cor dos subtítulos. */
-      color: #6b3fa0;
-      font-size: 24px;
-      font-weight: bold;
-      margin: 32px 0 12px;
+    .content-card {
+        padding: 18px;
     }
-
-
-    /* ----- A LISTA (ul) ----- */
-    ul {
-      /* Tira as bolinhas da lista: os emojis já fazem esse papel. */
-      list-style: none;
-      padding: 0;
-    }
-
-
-    /* ----- CADA ITEM DA LISTA (li) ----- */
-    li {
-      /* ✏️ TROQUE: a cor da caixinha de cada item. */
-      background: #ffe3c2;
-
-      font-size: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
-
-      /* Espaço entre um item e outro. */
-      margin-bottom: 10px;
-    }
-
-
-    /* ----- O RODAPÉ (a linha pequena no final) ----- */
-    .rodape {
-      font-size: 16px;
-      text-align: center;
-      opacity: 0.7;  /* deixa o texto um pouco mais clarinho */
-      margin-top: 32px;
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <!--
-    =================================================================
-    🦴 HTML = o ESQUELETO do site
-    =================================================================
-    O HTML é feito de "etiquetas" (tags). Cada parte abre e fecha:
 
-      <p>   abre um parágrafo
-      </p>  fecha o parágrafo (repare na barra /)
+<nav>
+    <a href="#titanfall">TITANFALL</a>
+    <a href="#ultrakill">ULTRAKILL</a>
+    <a href="#hollow">HOLLOW KNIGHT</a>
+    <a href="#silksong">SILKSONG</a>
+    <a href="#dead">DEAD CELLS</a>
+    <a href="#cuphead">CUPHEAD</a>
+    <a href="#cyberpunk">CYBERPUNK</a>
+    <a href="#fnaf1">FNAF 1-6</a>
+</nav>
 
-    O texto que você vê na página fica ENTRE a abertura e o fechamento.
-    Troque só o texto e tome cuidado para não apagar os < > nem a /.
-  -->
+<!-- TITANFALL -->
+<section class="game" id="titanfall"
+style="--cor:#42baff;--brilho:#168ed188;--fundo-card:#132e44bb;--fonte:'Orbitron';background:linear-gradient(135deg,#101c2b,#080d15)">
 
-  <!-- <main> é o cartão claro do meio. Tudo do site fica aqui dentro. -->
-  <main>
+<div class="container">
 
-    <!-- ✏️ TROQUE: o emoji que combina com o seu interesse.
-         No Windows, aperte a tecla Windows + ponto (.) para abrir os emojis. -->
-    <p class="emoji">🤖</p>
+<span class="tag">FRONTIER WAR // 01</span>
+<h1>TITANFALL</h1>
 
-    <!-- ✏️ TROQUE: o título do seu site. <h1> é o título principal. -->
-    <h1>Eu curto tecnologia</h1>
+<div class="content-card">
+<h2>O que é Titanfall?</h2>
+<p>
+O universo de Titanfall se passa em um futuro de ficção científica onde a humanidade colonizou uma região distante e rica em recursos, conhecida como Fronteira (The Frontier).
+</p>
+</div>
 
-    <!-- ✏️ TROQUE: uma ou duas frases contando sobre o seu interesse. -->
-    <p>
-      Eu adoro assistir filmes e jogar jogos futurísticos. Cada representação de um mundo futurista tecnológico está cada vez mais perto da nossa realidade.
-    </p>
+<div class="content-card">
+<h2>O Conflito Central: A Guerra da Fronteira</h2>
+<p>
+A megacorporação IMC retornou à Fronteira para explorar seus recursos, entrando em conflito com os colonos que já habitavam a região. Em resposta, os habitantes formaram a Milícia da Fronteira, iniciando uma guerra pela independência.
+</p>
+</div>
 
-    <!-- ✏️ TROQUE: o subtítulo da lista. -->
-    <p class="subtitulo">3 coisas que eu curto</p>
+<div class="content-card">
+<h2>Principais facções</h2>
+<p><strong>IMC:</strong> Uma megacorporação que busca controlar os recursos da Fronteira.</p>
+<br>
+<p><strong>Milícia da Fronteira:</strong> Uma união de colonos e desertores que lutam pela liberdade.</p>
+<br>
+<p><strong>Apex Predators:</strong> Um grupo de mercenários liderado por Kuben Blisk.</p>
+</div>
 
-    <!-- <ul> é uma lista. Cada <li> é um item dela.
-         ✏️ TROQUE o texto de cada item. Quer mais um item?
-         Copie uma linha inteira de <li> até </li> e cole embaixo. -->
-    <ul>
-      <li>🎬 Assistir filmes futurísticos</li>
-      <li>🎮 Jogos futurísticos</li>
-      <li>🧑‍💻 Ler sobre lançamentos de novas tecnologias</li>
-    </ul>
+<div class="content-card">
+<h2>Tecnologia: Pilotos, Titãs e Robótica</h2>
+<p><strong>Titãs:</strong> Mechas blindados equipados com armamentos pesados.</p>
+<br>
+<p><strong>Pilotos:</strong> Soldados de elite que utilizam mochilas propulsoras e possuem habilidades extraordinárias.</p>
+<br>
+<p><strong>Robótica:</strong> O universo apresenta MRVNs, Spectres, Stalkers e Reapers.</p>
+</div>
 
-    <!-- ✏️ TROQUE: mais uma parte do site, com um subtítulo e um texto. -->
-    <p class="subtitulo">Quero aprender</p>
-    <p>
-      Um dia quero criar um jogo de exploração de laboratórios abandonados.
-    </p>
+</div>
+</section>
 
-    <!-- ✏️ TROQUE: o seu PRIMEIRO NOME ou um apelido. Também pode apagar.
-         🔒 Nada de sobrenome, escola, cidade ou contato. -->
-    <p class="rodape">Feito com HTML e CSS por Astro ✨</p>
 
-  </main>
+<!-- ULTRAKILL -->
+<section class="game" id="ultrakill"
+style="--cor:#ff3434;--brilho:#ff000088;--fundo-card:#430f11aa;--fonte:'Oswald';background:linear-gradient(135deg,#200b0d,#090707)">
 
-  <!--
-    🤖 O ROBÔ QUE ATUALIZA SOZINHO (não precisa mexer nem apagar)
+<div class="container">
 
-    Isto é JavaScript, a terceira linguagem da web: ela dá COMPORTAMENTO
-    para a página. De 10 em 10 segundos, o robô pergunta para o GitHub
-    se o seu site mudou. Se mudou, ele recarrega a página sozinho.
-    Assim, depois do commit, é só esperar: não precisa apertar F5.
+<span class="tag">MANKIND IS DEAD // 02</span>
+<h1>ULTRAKILL</h1>
 
-    No laboratório o robô fica parado (lá o resultado já muda na hora).
-  -->
-  <script>
-    // Aqui o robô guarda o seu site do jeito que ele está agora.
-    let versaoGuardada = null;
+<div class="content-card">
+<h2>O que é ULTRAKILL?</h2>
+<p>
+ULTRAKILL é um jogo indie de tiro em primeira pessoa criado por Arsi "Hakita" Patala e publicado pela New Blood Interactive. Mistura a velocidade de Quake e Doom com sistemas de combos inspirados em Devil May Cry.
+</p>
+</div>
 
-    // A tarefa do robô: buscar o site de novo e comparar.
-    async function conferir() {
-      try {
-        // Pede o site ao GitHub, sem usar a cópia velha do navegador.
-        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
-        const versaoNova = await resposta.text();
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+A humanidade foi extinta, deixando máquinas movidas a sangue na Terra. Você controla V1, uma máquina de combate que desce pelas camadas do Inferno em busca de combustível.
+</p>
+</div>
 
-        if (versaoGuardada === null) {
-          versaoGuardada = versaoNova;   // primeira vez: só guarda
-        } else if (versaoNova !== versaoGuardada) {
-          location.reload();             // mudou: recarrega a página
-        }
-      } catch (erro) {
-        // Sem internet agora? Tudo bem: tenta de novo daqui a pouco.
-      }
-    }
+<div class="content-card">
+<h2>Jogabilidade e Mecânicas</h2>
+<p><strong>Cura pelo sangue:</strong> V1 recupera vida absorvendo sangue dos inimigos.</p>
+<br>
+<p><strong>Movimentação:</strong> O combate recompensa velocidade e criatividade.</p>
+<br>
+<p><strong>Armas:</strong> Diferentes armas e braços robóticos permitem combinações variadas.</p>
+</div>
 
-    // Só liga o robô quando o site está no ar (endereço com http).
-    if (location.protocol.startsWith('http')) {
-      conferir();
-      setInterval(conferir, 10000);    // 10000 milissegundos = 10 segundos
-    }
-  </script>
-</body>
-</html>
+</div>
+</section>
+
+
+<!-- HOLLOW KNIGHT -->
+<section class="game" id="hollow"
+style="--cor:#b8e5ff;--brilho:#8bbbd588;--fundo-card:#172d43bb;--fonte:'Orbitron';background:linear-gradient(135deg,#101b2c,#080d17)">
+
+<div class="container">
+
+<span class="tag">NO COST TOO GREAT // 03</span>
+<h1>HOLLOW KNIGHT</h1>
+
+<div class="content-card">
+<h2>O que é Hollow Knight?</h2>
+<p>
+Hollow Knight é um jogo de ação e aventura no estilo Metroidvania desenvolvido pela Team Cherry. O jogador explora Hallownest, um enorme reino subterrâneo habitado por insetos e criaturas misteriosas.
+</p>
+</div>
+
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+Hallownest foi um reino próspero governado pelo Rei Pálido. Porém, uma misteriosa infecção começou a corromper seus habitantes. Você controla o Cavaleiro, uma pequena criatura que retorna ao reino para descobrir seus segredos.
+</p>
+</div>
+
+<div class="content-card">
+<h2>Personagens e Regiões</h2>
+<p><strong>O Cavaleiro:</strong> O protagonista silencioso da aventura.</p>
+<br>
+<p><strong>Hornet:</strong> Uma guerreira habilidosa que desempenha um papel importante na história.</p>
+<br>
+<p><strong>Rei Pálido:</strong> Antigo governante de Hallownest.</p>
+<br>
+<p><strong>Regiões:</strong> Cidade das Lágrimas, Caminho Verde, Ninho Profundo e Bacia Antiga.</p>
+</div>
+
+<div class="content-card">
+<h2>Jogabilidade e Mecânicas</h2>
+<p><strong>Exploração:</strong> Um mapa interconectado cheio de segredos.</p>
+<br>
+<p><strong>Combate:</strong> O Cavaleiro utiliza seu Ferrão para derrotar inimigos.</p>
+<br>
+<p><strong>Amuletos:</strong> Permitem personalizar habilidades e estilos de combate.</p>
+</div>
+
+</div>
+</section>
+
+<!-- HOLLOW KNIGHT SILKSONG -->
+<section class="game" id="silksong"
+style="--cor:#ff80aa;--brilho:#ff397788;--fundo-card:#45172cbb;--fonte:'Oswald';background:linear-gradient(135deg,#260e1b,#0c080d)">
+
+<div class="container">
+
+<span class="tag">THREADS OF FATE // 04</span>
+<h1>HOLLOW KNIGHT: SILKSONG</h1>
+
+<div class="content-card">
+<h2>O que é Silksong?</h2>
+<p>
+Hollow Knight: Silksong é a sequência de Hollow Knight, desenvolvida pela Team Cherry. Desta vez, o jogador controla Hornet, uma guerreira ágil que precisa explorar um reino completamente novo.
+</p>
+</div>
+
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+Após ser capturada e levada para uma terra desconhecida, Hornet precisa atravessar Pharloom, um reino repleto de criaturas, mistérios e perigos.
+</p>
+</div>
+
+<div class="content-card">
+<h2>Personagem e Mundo</h2>
+<p><strong>Hornet:</strong> Uma guerreira que utiliza agulha e linha em combate.</p>
+<br>
+<p><strong>Pharloom:</strong> Um reino com cidades, cavernas e florestas.</p>
+<br>
+<p><strong>Missões:</strong> Diferentes personagens oferecem tarefas e desafios.</p>
+</div>
+
+<div class="content-card">
+<h2>Jogabilidade e Mecânicas</h2>
+<p><strong>Movimentação:</strong> Movimentos rápidos e acrobáticos.</p>
+<br>
+<p><strong>Combate:</strong> Agulha, ferramentas e habilidades especiais.</p>
+<br>
+<p><strong>Exploração:</strong> Um mundo cheio de segredos e chefes.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- DEAD CELLS -->
+<section class="game" id="dead"
+style="--cor:#ffb94f;--brilho:#e9a33c88;--fundo-card:#473019bb;--fonte:'Oswald';background:linear-gradient(135deg,#251b10,#0b0907)">
+
+<div class="container">
+
+<span class="tag">KILL. DIE. LEARN. REPEAT. // 05</span>
+<h1>DEAD CELLS</h1>
+
+<div class="content-card">
+<h2>O que é Dead Cells?</h2>
+<p>
+Dead Cells é um jogo de ação e plataforma no estilo roguelite desenvolvido pela Motion Twin. Mistura exploração, combate rápido e geração procedural de fases.
+</p>
+</div>
+
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+O jogador controla o Prisioneiro, uma criatura formada por células capaz de possuir corpos. Em uma ilha assolada por uma doença, ele enfrenta criaturas e tenta descobrir o que aconteceu com o reino.
+</p>
+</div>
+
+<div class="content-card">
+<h2>Armas e Equipamentos</h2>
+<p><strong>Armas:</strong> Espadas, arcos, lanças e escudos.</p>
+<br>
+<p><strong>Habilidades:</strong> Armadilhas, granadas e torretas.</p>
+<br>
+<p><strong>Mutações:</strong> Melhorias que alteram o estilo de jogo.</p>
+</div>
+
+<div class="content-card">
+<h2>Jogabilidade e Mecânicas</h2>
+<p><strong>Roguelite:</strong> Cada tentativa apresenta caminhos e desafios diferentes.</p>
+<br>
+<p><strong>Progressão:</strong> É possível desbloquear melhorias permanentes.</p>
+<br>
+<p><strong>Combate:</strong> Exige reflexos, esquivas e estratégia.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- CUPHEAD -->
+<section class="game" id="cuphead"
+style="--cor:#ffbd75;--brilho:#e6a65b88;--fundo-card:#4a291bbb;--fonte:'Oswald';background:linear-gradient(135deg,#2b1710,#100a08)">
+
+<div class="container">
+
+<span class="tag">A DEAL WITH THE DEVIL // 06</span>
+<h1>CUPHEAD</h1>
+
+<div class="content-card">
+<h2>O que é Cuphead?</h2>
+<p>
+Cuphead é um jogo de ação e plataforma desenvolvido pelo Studio MDHR. Seu visual é inspirado nas animações clássicas da década de 1930.
+</p>
+</div>
+
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+Cuphead e seu irmão Mugman perdem uma aposta no cassino do Diabo. Para pagar sua dívida, precisam coletar contratos de almas de outros devedores.
+</p>
+</div>
+
+<div class="content-card">
+<h2>Personagens e Chefes</h2>
+<p><strong>Cuphead:</strong> O protagonista da aventura.</p>
+<br>
+<p><strong>Mugman:</strong> Irmão de Cuphead e parceiro de jornada.</p>
+<br>
+<p><strong>King Dice:</strong> Um dos principais servos do Diabo.</p>
+<br>
+<p><strong>O Diabo:</strong> O responsável pela dívida dos irmãos.</p>
+</div>
+
+<div class="content-card">
+<h2>Jogabilidade e Mecânicas</h2>
+<p><strong>Chefes:</strong> Batalhas com várias fases e padrões de ataque.</p>
+<br>
+<p><strong>Armas:</strong> Diferentes disparos e habilidades especiais.</p>
+<br>
+<p><strong>Cooperação:</strong> Modo para duas pessoas localmente.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- CYBERPUNK 2077 -->
+<section class="game" id="cyberpunk"
+style="--cor:#fcee0a;--brilho:#fcee0a77;--fundo-card:#29203bbb;--fonte:'Orbitron';background:linear-gradient(135deg,#171326,#080910)">
+
+<div class="container">
+
+<span class="tag">WAKE THE F*** UP, SAMURAI // 07</span>
+<h1>CYBERPUNK 2077</h1>
+
+<div class="content-card">
+<h2>O que é Cyberpunk 2077?</h2>
+<p>
+Cyberpunk 2077 é um RPG de ação em mundo aberto desenvolvido pela CD Projekt Red. O jogo se passa em Night City, uma metrópole futurista dominada por megacorporações, violência e tecnologia.
+</p>
+</div>
+
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+Você controla V, um mercenário que tenta sobreviver em Night City. Após um assalto dar errado, V acaba com um biochip experimental na cabeça, contendo a personalidade digital de Johnny Silverhand.
+</p>
+</div>
+
+<div class="content-card">
+<h2>Personagens e Facções</h2>
+<p><strong>V:</strong> Protagonista cuja aparência e habilidades podem ser personalizadas.</p>
+<br>
+<p><strong>Johnny Silverhand:</strong> Um roqueiro rebelde interpretado por Keanu Reeves.</p>
+<br>
+<p><strong>Arasaka:</strong> Uma das megacorporações mais poderosas.</p>
+<br>
+<p><strong>Edgerunners:</strong> Mercenários que vivem à margem da sociedade.</p>
+</div>
+
+<div class="content-card">
+<h2>Jogabilidade e Mecânicas</h2>
+<p><strong>Implantes cibernéticos:</strong> Modificações que melhoram o corpo.</p>
+<br>
+<p><strong>Combate:</strong> Armas de fogo, lâminas, furtividade e tecnologia.</p>
+<br>
+<p><strong>Night City:</strong> Uma cidade enorme cheia de atividades.</p>
+<br>
+<p><strong>Escolhas:</strong> Decisões que influenciam a história e os finais.</p>
+</div>
+
+</div>
+</section>
+
+<!-- FNAF 1 -->
+<section class="game" id="fnaf1"
+style="--cor:#e6bd55;--brilho:#d9a52d66;--fundo-card:#302919cc;--fonte:'Oswald';background:linear-gradient(135deg,#171611,#080807)">
+
+<div class="container">
+
+<span class="tag">IT'S ME // 08</span>
+<h1>FIVE NIGHTS AT FREDDY'S</h1>
+
+<div class="content-card">
+<h2>O que é FNAF 1?</h2>
+<p>
+Five Nights at Freddy's é um jogo de terror criado por Scott Cawthon. O jogador trabalha como segurança noturno na Freddy Fazbear's Pizza, uma pizzaria onde animatrônicos se movimentam durante a noite.
+</p>
+</div>
+
+<div class="content-card">
+<h2>História e Premissa</h2>
+<p>
+Você controla Mike Schmidt, que precisa sobreviver a cinco noites enquanto observa câmeras de segurança. Freddy, Bonnie, Chica e Foxy tentam chegar até seu escritório.
+</p>
+</div>
+
+<div class="content-card">
+<h2>Animatrônicos Principais</h2>
+<p><strong>Freddy Fazbear:</strong> O urso mascote da pizzaria.</p><br>
+<p><strong>Bonnie:</strong> O coelho que toca guitarra.</p><br>
+<p><strong>Chica:</strong> A galinha que carrega um cupcake.</p><br>
+<p><strong>Foxy:</strong> A raposa pirata.</p>
+</div>
+
+<div class="content-card">
+<h2>Jogabilidade</h2>
+<p><strong>Câmeras:</strong> Monitorar os animatrônicos.</p><br>
+<p><strong>Energia:</strong> Administrar a eletricidade limitada.</p><br>
+<p><strong>Sobrevivência:</strong> Resistir até as 6 horas da manhã.</p>
+</div>
+
+</div>
+</section>
